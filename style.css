@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #fae8ff 100%);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+  padding: 25px 15px;
+}
+
+.escena {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  z-index: 2;
+}
+
+/* --- ESTILOS DEL SOBRE --- */
+.sobre {
+  position: relative;
+  width: 320px;
+  height: 210px;
+  background-color: #c8a2c8;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(139, 92, 166, 0.25);
+  cursor: pointer;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.sobre:hover {
+  transform: translateY(-5px);
+}
+
+.frente {
+  position: absolute;
+  inset: 0;
+  border-left: 160px solid #d8b4e2;
+  border-right: 160px solid #d8b4e2;
+  border-bottom: 110px solid #e0c3fc;
+  border-top: 100px solid transparent;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.solapa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 115px solid #bfa0d9;
+  transform-origin: top;
+  transition: transform 0.5s ease;
+  z-index: 3;
+}
+
+.sello {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  background: #a855f7;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(107, 33, 168, 0.35);
+  z-index: 4;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.sello:hover {
+  transform: translateX(-50%) scale(1.1);
+  background: #9333ea;
+}
+
+.texto-ayuda {
+  position: absolute;
+  bottom: -40px;
+  width: 100%;
+  text-align: center;
+  color: #7e22ce;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.85;
+  animation: pulso 2s infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.sobre.abierto .solapa {
+  transform: rotateX(180deg);
+}
+
+.sobre.oculto {
+  opacity: 0;
+  transform: scale(0.8) translateY(40px);
+  pointer-events: none;
+  position: absolute;
+}
+
+/* --- ESTILOS DE LA CARTA --- */
+.carta {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 40px 32px 30px;
+  box-shadow: 0 20px 50px rgba(126, 34, 206, 0.15);
+  border: 2px solid #f3e8ff;
+  
+  opacity: 0;
+  transform: scale(0.85) translateY(30px);
+  pointer-events: none;
+  display: none;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carta::-webkit-scrollbar {
+  width: 6px;
+}
+.carta::-webkit-scrollbar-thumb {
+  background: #e9d5ff;
+  border-radius: 10px;
+}
+
+.carta.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.decoracion-esquina {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: #d8b4fe;
+  border-style: solid;
+}
+
+.arriba-izq { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-radius: 6px 0 0 0; }
+.arriba-der { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-radius: 0 6px 0 0; }
+.abajo-izq { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-radius: 0 0 0 6px; }
+.abajo-der { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-radius: 0 0 6px 0; }
+
+.contenido-carta {
+  color: #4c1d95;
+  line-height: 1.75;
+  font-size: 14.5px;
+  text-align: center;
+}
+
+.fecha {
+  text-align: right;
+  font-size: 12px;
+  color: #a855f7;
+  margin-bottom: 10px;
+}
+
+.contenido-carta h2 {
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  color: #7e22ce;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.poema p {
+  margin-bottom: 18px;
+  color: #4b5563;
+}
+
+.firma {
+  margin-top: 25px;
+  text-align: right;
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: #7e22ce !important;
+}
+
+.firma span {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.btn-cerrar {
+  display: block;
+  margin: 22px auto 0;
+  padding: 8px 20px;
+  background: #f3e8ff;
+  color: #7e22ce;
+  border: 1px solid #d8b4fe;
+  border-radius: 20px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cerrar:hover {
+  background: #e9d5ff;
+  transform: translateY(-2px);
+}
+
+/* --- DESTELLOS DE FONDO --- */
+.destellos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particula {
+  position: absolute;
+  color: #d8b4fe;
+  font-size: 14px;
+  animation: flotar linear infinite;
+  opacity: 0.6;
+}
